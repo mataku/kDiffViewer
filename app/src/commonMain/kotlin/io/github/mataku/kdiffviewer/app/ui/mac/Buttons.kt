@@ -71,7 +71,7 @@ fun MacPushButton(
       .padding(horizontal = 10.dp),
     contentAlignment = Alignment.Center,
   ) {
-    BasicText(text = text, maxLines = 1, style = TextStyle(color = if (default) Color.White else colors.text, fontSize = 13.sp))
+    BasicText(text = text, maxLines = 1, style = TextStyle(color = if (default) colors.onAccent else colors.text, fontSize = 13.sp))
   }
 }
 

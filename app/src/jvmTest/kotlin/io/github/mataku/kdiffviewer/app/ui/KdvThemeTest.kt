@@ -54,6 +54,24 @@ class KdvThemeTest {
   }
 
   @Test
+  fun neonThemeProvidesNeonColorsWithNeonSyntaxAndFlag() = runComposeUiTest {
+    var colors: DiffColors? = null
+    var syntax: SyntaxTheme? = null
+    var dark: Boolean? = null
+    setContent {
+      KdvTheme(colorTheme = ColorTheme.Neon) {
+        colors = LocalDiffColors.current
+        syntax = LocalSyntaxTheme.current
+        dark = LocalDarkTheme.current
+      }
+    }
+    waitForIdle()
+    assertEquals(NeonDiffColors, colors)
+    assertSame(NeonSyntaxTheme, syntax)
+    assertEquals(true, dark)
+  }
+
+  @Test
   fun darkThemeAlignsMaterialColorsWithTokens() = runComposeUiTest {
     var background = Color.Unspecified
     var onBackground = Color.Unspecified

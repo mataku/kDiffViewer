@@ -13,7 +13,7 @@ kDiffViewer is a desktop viewer for macOS (and, experimentally, Linux) for the g
 - Select and copy code from the diff without line numbers or `+`/`-` markers
 - Review comments on lines or line ranges, with GitHub-style Markdown, that coding agents read and answer through the `kdv` command
 - A rendered view of the changed blocks in Markdown files, per file, where comments work the same as in the raw diff
-- System, Light, Dark, and Dim appearances
+- System, Light, Dark, Dim, and Neon appearances
 
 ## Requirements
 
@@ -183,7 +183,7 @@ Reload, the sidebar, scroll, and composer shortcuts can be changed under Setting
 
 Settings… in the application menu (<kbd>⌘</kbd><kbd>,</kbd>) changes these, and every change applies immediately:
 
-- Appearance: System, Light, Dark, or Dim
+- Appearance: System, Light, Dark, Dim, or Neon
 - Diff font family and size, and tab width (2, 4, or 8)
 - File tree font size
 - Copy on select (off by default)

@@ -8,7 +8,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
 
 @Serializable
-enum class Appearance { System, Light, Dark, Dim }
+enum class Appearance { System, Light, Dark, Dim, Neon }
 
 @Serializable
 data class Settings(

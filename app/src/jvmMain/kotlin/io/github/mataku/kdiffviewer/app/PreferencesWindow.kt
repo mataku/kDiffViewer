@@ -42,7 +42,7 @@ fun PreferencesWindow(
     onCloseRequest = onClose,
     title = "Settings",
     resizable = true,
-    state = rememberWindowState(size = DpSize(640.dp, 760.dp)),
+    state = rememberWindowState(size = DpSize(720.dp, 760.dp)),
   ) {
     LaunchedEffect(window) { window.minimumSize = Dimension(600, 480) }
     LaunchedEffect(settings.appearance) { window.applyAppearance(settings.appearance) }

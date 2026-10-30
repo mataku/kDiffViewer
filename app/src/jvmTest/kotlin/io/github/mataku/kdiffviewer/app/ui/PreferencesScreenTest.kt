@@ -108,6 +108,14 @@ class PreferencesScreenTest {
   }
 
   @Test
+  fun neonSelectionUpdatesSettings() = runComposeUiTest {
+    val h = Harness()
+    show(h)
+    onNodeWithTag("appearance-Neon").performClick()
+    assertEquals(Appearance.Neon, h.last().appearance)
+  }
+
+  @Test
   fun clickingPreviewCardSelectsAppearance() = runComposeUiTest {
     val h = Harness()
     show(h)
@@ -118,7 +126,7 @@ class PreferencesScreenTest {
   @Test
   fun allPreviewCardsAreShown() = runComposeUiTest {
     show(Harness())
-    listOf("System", "Light", "Dark", "Dim").forEach {
+    listOf("System", "Light", "Dark", "Dim", "Neon").forEach {
       onNodeWithTag("appearance-preview-$it", useUnmergedTree = true).assertExists()
     }
   }

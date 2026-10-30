@@ -26,6 +26,19 @@ class DiffColorsTest {
   }
 
   @Test
+  fun onAccentIsWhiteOnSystemBlue() {
+    assertEquals(Color.White, LightDiffColors.onAccent)
+    assertEquals(Color.White, DarkDiffColors.onAccent)
+    assertEquals(Color.White, DimDiffColors.onAccent)
+  }
+
+  @Test
+  fun neonAccentIsLimeWithDarkText() {
+    assertEquals(Color(0xFFA8FF2E), NeonDiffColors.accent)
+    assertEquals(Color(0xFF14200A), NeonDiffColors.onAccent)
+  }
+
+  @Test
   fun dimBackgroundIsDarkBlueRatherThanNearBlack() {
     assertEquals(Color(0xFF15202B), DimDiffColors.background)
   }

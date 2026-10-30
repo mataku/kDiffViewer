@@ -98,7 +98,6 @@ private val FileCommentIconSize = 14.dp
 private val MarkerColumnWidth = 16.dp
 private val RenderToggleSegmentWidth = 28.dp
 private val AddCommentSize = 16.dp
-private val AddCommentTint = ColorFilter.tint(Color.White)
 private val TextCursor = Modifier.pointerHoverIcon(PointerIcon.Text)
 
 private const val HEADER_CONTENT_TYPE = 0
@@ -767,12 +766,13 @@ internal fun AddCommentButton(typography: DiffTypography) {
   val colors = LocalDiffColors.current
   val lineHeight = with(LocalDensity.current) { typography.lineNumber.lineHeight.toDp() }
   val size = min(AddCommentSize, lineHeight)
+  val tint = remember(colors.onAccent) { ColorFilter.tint(colors.onAccent) }
   Box(modifier = Modifier.width(MarkerColumnWidth).height(lineHeight).testTag("add-comment"), contentAlignment = Alignment.Center) {
     Box(
       modifier = Modifier.size(size).clip(RoundedCornerShape(3.dp)).background(colors.accent),
       contentAlignment = Alignment.Center,
     ) {
-      Image(imageVector = KdvIcons.Plus, contentDescription = "Add comment", modifier = Modifier.size(10.dp), colorFilter = AddCommentTint)
+      Image(imageVector = KdvIcons.Plus, contentDescription = "Add comment", modifier = Modifier.size(10.dp), colorFilter = tint)
     }
   }
 }

@@ -20,6 +20,7 @@ enum class ColorTheme(val diffColors: DiffColors, val syntaxTheme: SyntaxTheme, 
   Light(LightDiffColors, LightSyntaxTheme, isDark = false),
   Dark(DarkDiffColors, DarkSyntaxTheme, isDark = true),
   Dim(DimDiffColors, DarkSyntaxTheme, isDark = true),
+  Neon(NeonDiffColors, NeonSyntaxTheme, isDark = true),
 }
 
 val LocalDarkTheme: ProvidableCompositionLocal<Boolean> = staticCompositionLocalOf { false }

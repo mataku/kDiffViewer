@@ -64,6 +64,8 @@ fun AppearanceCard(
 
           Appearance.Dim -> drawDiffPreview(DimDiffColors)
 
+          Appearance.Neon -> drawDiffPreview(NeonDiffColors)
+
           Appearance.System -> {
             clipRect(left = 0f, right = size.width / 2) { drawDiffPreview(LightDiffColors) }
             clipRect(left = size.width / 2, right = size.width) { drawDiffPreview(DarkDiffColors) }
