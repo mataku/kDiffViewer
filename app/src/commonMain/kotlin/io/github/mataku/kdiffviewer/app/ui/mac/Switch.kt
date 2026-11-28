@@ -48,6 +48,7 @@ fun MacSwitch(
     val corner = CornerRadius(size.height / 2)
     if (focused) {
       val ring = 3.dp.toPx()
+      drawGlow(colors.accentGlow, size.height / 2, spread = ring)
       drawRoundRect(
         color = ringColor,
         topLeft = Offset(-ring / 2, -ring / 2),

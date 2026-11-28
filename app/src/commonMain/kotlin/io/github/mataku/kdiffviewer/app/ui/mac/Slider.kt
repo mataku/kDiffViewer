@@ -131,6 +131,7 @@ fun MacSlider(
     drawRoundRect(trackColor, Offset(0f, trackTop), Size(size.width, trackThickness), corner)
     drawRoundRect(colors.accent, Offset(0f, trackTop), Size(knobX, trackThickness), corner)
     if (focused) {
+      drawGlow(colors.accentGlow, Offset(knobX, centerY), radius + 3.dp.toPx())
       drawCircle(ringColor, radius + 1.5.dp.toPx(), Offset(knobX, centerY), style = Stroke(3.dp.toPx()))
     }
     if (!dark) {

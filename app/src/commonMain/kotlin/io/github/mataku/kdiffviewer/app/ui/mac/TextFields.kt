@@ -270,11 +270,13 @@ internal fun Modifier.fieldChrome(colors: DiffColors, focused: Boolean, capsule:
   return drawBehind {
     if (focused) {
       val ring = 3.dp.toPx()
+      val corner = if (capsule) size.height / 2 else 6.dp.toPx()
+      drawGlow(colors.accentGlow, corner, spread = ring)
       drawRoundRect(
         color = ringColor,
         topLeft = Offset(-ring / 2, -ring / 2),
         size = Size(size.width + ring, size.height + ring),
-        cornerRadius = CornerRadius((if (capsule) size.height / 2 else 6.dp.toPx()) + ring / 2),
+        cornerRadius = CornerRadius(corner + ring / 2),
         style = Stroke(ring),
       )
     }

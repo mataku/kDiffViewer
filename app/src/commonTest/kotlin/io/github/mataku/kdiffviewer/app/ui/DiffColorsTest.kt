@@ -39,6 +39,14 @@ class DiffColorsTest {
   }
 
   @Test
+  fun onlyNeonGlows() {
+    assertEquals(0f, LightDiffColors.accentGlow.alpha)
+    assertEquals(0f, DarkDiffColors.accentGlow.alpha)
+    assertEquals(0f, DimDiffColors.accentGlow.alpha)
+    assertEquals(NeonDiffColors.accent.copy(alpha = NeonDiffColors.accentGlow.alpha), NeonDiffColors.accentGlow)
+  }
+
+  @Test
   fun dimBackgroundIsDarkBlueRatherThanNearBlack() {
     assertEquals(Color(0xFF15202B), DimDiffColors.background)
   }

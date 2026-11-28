@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
@@ -66,6 +67,7 @@ fun MacPushButton(
     modifier = modifier
       .alpha(if (enabled) 1f else 0.4f)
       .height(24.dp)
+      .then(if (default) Modifier.drawBehind { drawGlow(colors.accentGlow, 6.dp.toPx()) } else Modifier)
       .buttonSurface(colors, fill)
       .clickable(interactionSource = interactionSource, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
       .padding(horizontal = 10.dp),

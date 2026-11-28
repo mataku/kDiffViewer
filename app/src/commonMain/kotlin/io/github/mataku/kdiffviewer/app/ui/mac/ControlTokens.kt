@@ -6,7 +6,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import io.github.mataku.kdiffviewer.app.ui.DiffColors
@@ -42,4 +47,30 @@ internal fun Modifier.buttonSurface(colors: DiffColors, fill: Color): Modifier =
   background(fill, ControlShape)
 } else {
   shadow(1.dp, ControlShape, clip = false).background(fill, ControlShape).border(0.5.dp, LightBorder, ControlShape)
+}
+
+private val GlowFalloff = floatArrayOf(0.6f, 0.35f, 0.18f, 0.08f)
+
+// Concentric strokes stand in for a blur: a few rounded rects per control, no offscreen layer.
+internal fun DrawScope.drawGlow(color: Color, cornerRadius: Float, spread: Float = 0f) {
+  if (color.alpha == 0f) return
+  val step = 1.5.dp.toPx()
+  GlowFalloff.forEachIndexed { i, falloff ->
+    val grow = spread + step * (i + 0.5f)
+    drawRoundRect(
+      color = color.copy(alpha = color.alpha * falloff),
+      topLeft = Offset(-grow, -grow),
+      size = Size(size.width + 2 * grow, size.height + 2 * grow),
+      cornerRadius = CornerRadius(cornerRadius + grow),
+      style = Stroke(step),
+    )
+  }
+}
+
+internal fun DrawScope.drawGlow(color: Color, center: Offset, radius: Float) {
+  if (color.alpha == 0f) return
+  val step = 1.5.dp.toPx()
+  GlowFalloff.forEachIndexed { i, falloff ->
+    drawCircle(color.copy(alpha = color.alpha * falloff), radius + step * (i + 0.5f), center, style = Stroke(step))
+  }
 }
